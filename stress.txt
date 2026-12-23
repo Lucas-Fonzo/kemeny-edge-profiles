@@ -1,0 +1,12 @@
+Small ordered gluing tests, nonzero differences, separated terminals: 2183 872 1118
+k,t,b 2 0 0 graphs evaluated 212 mixed unequal before reflection 0
+k,t,b 2 0 1 graphs evaluated 242 mixed unequal before reflection 0
+k,t,b 2 1 0 graphs evaluated 274 mixed unequal before reflection 12
+k,t,b 2 1 1 graphs evaluated 308 mixed unequal before reflection 12
+k,t,b 2 2 0 graphs evaluated 344 mixed unequal before reflection 24
+k,t,b 2 2 1 graphs evaluated 382 mixed unequal before reflection 24
+k,t,b 2 3 0 graphs evaluated 422 mixed unequal before reflection 36
+k,t,b 2 3 1 graphs evaluated 464 mixed unequal before reflection 36
+k,t,b 3 1 1 graphs evaluated 602 mixed unequal before reflection 12
+k,t,b 4 1 0 graphs evaluated 1398 mixed unequal before reflection 36
+k,t,b 4 2 1 graphs evaluated 1686 mixed unequal before reflection 72

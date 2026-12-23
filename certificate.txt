@@ -1,0 +1,5 @@
+Numerator, denominator degrees: 9 10
+All coefficients positive, including both constant terms.
+V' * gap = 64*(39551206550625*p**9 + 350036738840250*p**8 + 1379681872440300*p**7 + 3180852550771280*p**6 + 4732123400286568*p**5 + 4717225262813360*p**4 + 3155556353991072*p**3 + 1367901355948992*p**2 + 349093375776000*p + 39990286310400)/(11*(5*p + 6)*(9*p + 10)*(11*p + 6)*(11*p + 8)*(11*p + 10)*(45*p + 52)*(55*p + 48)*(55*p + 58)*(99*p + 82)*(99*p + 100))
+Unbalanced twist control: 5/2 19/6
+Mixed cut control [Fraction(6185, 434), Fraction(3079, 217)] [Fraction(3079, 217), Fraction(6185, 434)]

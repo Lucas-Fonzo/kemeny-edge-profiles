@@ -1,0 +1,8 @@
+n, classes, screened in, tied keys, exact pairs, separations: 2 1 0 0 0 0
+n, classes, screened in, tied keys, exact pairs, separations: 3 2 0 0 0 0
+n, classes, screened in, tied keys, exact pairs, separations: 4 6 0 0 0 0
+n, classes, screened in, tied keys, exact pairs, separations: 5 21 0 0 0 0
+n, classes, screened in, tied keys, exact pairs, separations: 6 112 8 0 0 0
+n, classes, screened in, tied keys, exact pairs, separations: 7 853 73 2 2 0
+n, classes, screened in, tied keys, exact pairs, separations: 8 11117 918 7 7 0
+n, classes, screened in, tied keys, exact pairs, separations: 9 261080 13650 66 98 0
