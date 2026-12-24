@@ -12,6 +12,12 @@
 
 Match edges by reflecting the right-hand piece at terminals 8 and 9. Each of the 14 single deletions gives the same K under this matching. Of the 91 unordered double deletions, 85 keep each graph connected. Their maxima differ by **2/345**, so even the unlabeled multisets differ.
 
+## Follow-up at diameter two
+
+[Independent check of Henryk Soboń’s examples](diameter-two/README.md) · [Exact verifier](verify16.py) · [Discussion](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1)
+
+All 7,612 outcomes for the rook and Shrikhande graphs and their complements are available as exact fractions. Both complements keep diameter two under every double deletion. The report includes a common-neighbor test for that stronger condition.
+
 ## Em português
 
 Os dois grafos começam com a mesma constante de Kemeny. Ao remover uma aresta em cada grafo, seguindo a correspondência da figura, os valores continuam iguais em todos os 14 testes. Quando removemos duas arestas, os resultados se distinguem. A prova vale para uma família infinita. O limite mínimo de dez vértices depende de uma busca computacional nos catálogos de grafos conexos.
