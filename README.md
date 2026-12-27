@@ -18,6 +18,12 @@ Match edges by reflecting the right-hand piece at terminals 8 and 9. Each of the
 
 All 7,612 outcomes for the rook and Shrikhande graphs and their complements are available as exact fractions. Both complements keep diameter two under every double deletion. The report includes a common-neighbor test for that stronger condition.
 
+## No separation at diameter two through order 11
+
+[Report](order-11/README.md) · [Method and reproduction](order-11/REPRODUCTION.md) · [Em português](order-11/README.pt.md)
+
+For each order n ≤ 11, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The order-11 search covered 369,315,249 graphs, and a second full search with a different formula for K gave the same counts. With Henryk Soboń’s examples, the minimum order at diameter two lies between 12 and 16. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex and Anthropic’s Claude, without external peer review.
+
 ## Em português
 
 Os dois grafos começam com a mesma constante de Kemeny. Ao remover uma aresta em cada grafo, seguindo a correspondência da figura, os valores continuam iguais em todos os 14 testes. Quando removemos duas arestas, os resultados se distinguem. A prova vale para uma família infinita. O limite mínimo de dez vértices depende de uma busca computacional nos catálogos de grafos conexos.

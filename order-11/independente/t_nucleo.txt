@@ -1,0 +1,4 @@
+K por tempos de chegada = K mod p; diametro; invariancia: OK  conexos 166 desconexos 74
+K us/grafo 0.904
+classes us/grafo 0.044
+hash us/grafo 0.621

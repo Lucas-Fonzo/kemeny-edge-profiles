@@ -1,1 +1,4 @@
 __pycache__/
+order-11/finish11/
+order-11/*.bin
+order-11/*.gz

@@ -1,0 +1,2 @@
+Whitney: n=10..13, dois m por ordem: OK
+Ordem 16: R/S e complementos: OK
