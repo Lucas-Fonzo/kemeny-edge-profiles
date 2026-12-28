@@ -1,0 +1,21 @@
+pid 28452 prioridade baixa 1
+27/12 22:24 {'m': 43, 'passada': 0, 't_gera': 246.9, 'candidatos': 2088275, 'empates_K': 1796533, 'repetidos': 367994, 'distintos': 801567133, 'empates_D1': 0, 't_total': 299.5}
+27/12 22:35 {'m': 42, 'passada': 0, 't_gera': 476.8, 'candidatos': 3869832, 'empates_K': 2997843, 'repetidos': 533468, 'distintos': 1390524522, 'empates_D1': 0, 't_total': 614.1}
+27/12 22:51 {'m': 41, 'passada': 0, 't_gera': 649.9, 'candidatos': 6961203, 'empates_K': 4667458, 'repetidos': 703816, 'distintos': 2252878024, 'empates_D1': 0, 't_total': 999.8}
+27/12 23:14 {'m': 31, 'passada': 0, 't_gera': 945.9, 'candidatos': 10718824, 'empates_K': 8202548, 'repetidos': 312924, 'distintos': 2368007206, 'empates_D1': 0, 't_total': 1373.3}
+28/12 00:03 {'m': 40, 'passada': 0, 't_gera': 2467.7, 'candidatos': 12139769, 'empates_K': 6923375, 'repetidos': 901822, 'distintos': 3400528963, 'empates_D1': 0, 't_total': 2906.0}
+28/12 00:32 {'m': 32, 'passada': 0, 't_gera': 1062.2, 'candidatos': 19569892, 'empates_K': 12659309, 'repetidos': 523975, 'distintos': 3937587888, 'empates_D1': 0, 't_total': 1748.0}
+28/12 00:58 {'m': 39, 'passada': 0, 't_gera': 1140.3, 'candidatos': 7349251, 'empates_K': 4792824, 'repetidos': 540847, 'distintos': 2383520168, 'empates_D1': 0, 't_total': 1547.3}
+28/12 01:21 {'m': 39, 'passada': 1, 't_gera': 1075.5, 'candidatos': 7354774, 'empates_K': 4802811, 'repetidos': 542834, 'distintos': 2383480767, 'empates_D1': 0, 't_total': 1411.6}
+28/12 01:43 {'m': 33, 'passada': 0, 't_gera': 999.5, 'candidatos': 11632114, 'empates_K': 8055275, 'repetidos': 372500, 'distintos': 2827309565, 'empates_D1': 0, 't_total': 1337.2}
+28/12 02:04 {'m': 33, 'passada': 1, 't_gera': 949.5, 'candidatos': 11630881, 'empates_K': 8058534, 'repetidos': 372250, 'distintos': 2827216937, 'empates_D1': 0, 't_total': 1257.2}
+28/12 02:28 {'m': 38, 'passada': 0, 't_gera': 1098.4, 'candidatos': 10569778, 'empates_K': 6272551, 'repetidos': 607776, 'distintos': 3090912652, 'empates_D1': 0, 't_total': 1445.0}
+28/12 02:53 {'m': 38, 'passada': 1, 't_gera': 1092.3, 'candidatos': 10571436, 'empates_K': 6274016, 'repetidos': 607164, 'distintos': 3090883379, 'empates_D1': 0, 't_total': 1440.8}
+28/12 03:19 {'m': 34, 'passada': 0, 't_gera': 1141.8, 'candidatos': 14728021, 'empates_K': 9042351, 'repetidos': 483127, 'distintos': 3563229848, 'empates_D1': 0, 't_total': 1570.3}
+28/12 03:45 {'m': 34, 'passada': 1, 't_gera': 1159.9, 'candidatos': 14724095, 'empates_K': 9037592, 'repetidos': 484013, 'distintos': 3563244832, 'empates_D1': 0, 't_total': 1579.6}
+28/12 04:13 {'m': 37, 'passada': 0, 't_gera': 1239.5, 'candidatos': 13796821, 'empates_K': 7672262, 'repetidos': 636012, 'distintos': 3689497692, 'empates_D1': 0, 't_total': 1691.8}
+28/12 04:41 {'m': 37, 'passada': 1, 't_gera': 1227.8, 'candidatos': 13794871, 'empates_K': 7677105, 'repetidos': 636471, 'distintos': 3689575048, 'empates_D1': 0, 't_total': 1681.0}
+28/12 05:10 {'m': 35, 'passada': 0, 't_gera': 1239.2, 'candidatos': 16583380, 'empates_K': 9421314, 'repetidos': 566901, 'distintos': 3994924409, 'empates_D1': 0, 't_total': 1727.0}
+28/12 05:39 {'m': 35, 'passada': 1, 't_gera': 1243.3, 'candidatos': 16584423, 'empates_K': 9418294, 'repetidos': 567088, 'distintos': 3994792708, 'empates_D1': 0, 't_total': 1736.6}
+28/12 06:09 {'m': 36, 'passada': 0, 't_gera': 1294.6, 'candidatos': 16416449, 'empates_K': 9133444, 'repetidos': 651521, 'distintos': 4029108342, 'empates_D1': 0, 't_total': 1804.7}
+28/12 06:39 {'m': 36, 'passada': 1, 't_gera': 1306.3, 'candidatos': 16422045, 'empates_K': 9143190, 'repetidos': 650144, 'distintos': 4029052910, 'empates_D1': 0, 't_total': 1822.9}

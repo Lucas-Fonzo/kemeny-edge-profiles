@@ -1,0 +1,5 @@
+27/12 21:57 {'m': 46, 'passada': 0, 't_gera': 55.2, 'candidatos': 277324, 'empates_K': 272356, 'repetidos': 89352, 'distintos': 103755770, 'empates_D1': 0, 't_total': 65.0}
+27/12 21:59 {'m': 45, 'passada': 0, 't_gera': 105.6, 'candidatos': 575816, 'empates_K': 554252, 'repetidos': 153154, 'distintos': 218616204, 'empates_D1': 0, 't_total': 126.4}
+27/12 22:05 {'m': 29, 'passada': 0, 't_gera': 221.5, 'candidatos': 2274517, 'empates_K': 2154983, 'repetidos': 78307, 'distintos': 510235987, 'empates_D1': 0, 't_total': 308.6}
+27/12 22:08 {'m': 44, 'passada': 0, 't_gera': 192.7, 'candidatos': 1101445, 'empates_K': 1016937, 'repetidos': 244360, 'distintos': 432387189, 'empates_D1': 0, 't_total': 220.7}
+27/12 22:16 {'m': 30, 'passada': 0, 't_gera': 320.1, 'candidatos': 5393938, 'empates_K': 4733774, 'repetidos': 210770, 'distintos': 1206860989, 'empates_D1': 0, 't_total': 436.3}

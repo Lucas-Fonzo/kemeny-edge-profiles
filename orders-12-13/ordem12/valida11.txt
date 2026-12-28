@@ -1,0 +1,1 @@
+PASS distintos, repetidos, candidatos, empates K (com repetidos), empates D1: 369315249 179816 1192362 1183275 0

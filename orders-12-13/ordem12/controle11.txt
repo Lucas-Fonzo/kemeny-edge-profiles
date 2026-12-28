@@ -1,0 +1,16 @@
+10 conexos 235 grupos D1 identicos 37
+11 conexos 1806 grupos D1 identicos 345
+12 conexos 8833 grupos D1 identicos 791
+13 conexos 33851 grupos D1 identicos 1320
+14 conexos 109844 grupos D1 identicos 1692
+15 conexos 313670 grupos D1 identicos 1755
+16 conexos 803905 grupos D1 identicos 1516
+17 conexos 1870168 grupos D1 identicos 1092
+18 conexos 3978187 grupos D1 identicos 658
+19 conexos 7775398 grupos D1 identicos 336
+20 conexos 14013042 grupos D1 identicos 145
+21 conexos 23350556 grupos D1 identicos 53
+22 conexos 36052412 grupos D1 identicos 17
+23 conexos 51662585 grupos D1 identicos 4
+24 conexos 68803769 grupos D1 identicos 1
+PASS grupos 9762

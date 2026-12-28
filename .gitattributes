@@ -1,3 +1,4 @@
 *.pdf binary
 *.csv -text
 order-11/** -text
+orders-12-13/** -text

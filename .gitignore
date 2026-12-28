@@ -2,3 +2,6 @@ __pycache__/
 order-11/finish11/
 order-11/*.bin
 order-11/*.gz
+orders-12-13/ordem13-gpu/cache/
+orders-12-13/*.g6
+orders-12-13/*.gz

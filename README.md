@@ -18,11 +18,11 @@ Match edges by reflecting the right-hand piece at terminals 8 and 9. Each of the
 
 All 7,612 outcomes for the rook and Shrikhande graphs and their complements are available as exact fractions. Both complements keep diameter two under every double deletion. The report includes a common-neighbor test for that stronger condition.
 
-## No separation at diameter two through order 11
+## No separation at diameter two through order 12
 
-[Report](order-11/README.md) · [Method and reproduction](order-11/REPRODUCTION.md) · [Em português](order-11/README.pt.md)
+[Orders 12 and 13](orders-12-13/README.md) ([em português](orders-12-13/README.pt.md)) · [Orders up to 11](order-11/README.md) ([em português](order-11/README.pt.md)) · [Method and reproduction up to 11](order-11/REPRODUCTION.md)
 
-For each order n ≤ 11, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The order-11 search covered 369,315,249 graphs, and a second full search with a different formula for K gave the same counts. With Henryk Soboń’s examples, the minimum order at diameter two lies between 12 and 16. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex and Anthropic’s Claude, without external peer review.
+For each order n ≤ 12, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The same holds at order 13 for robust graphs, which keep diameter two after any two edge deletions. The searches covered 64,093,257,951 graphs at order 12 and 133,997,825,501 robust graphs at order 13. With Henryk Soboń’s examples, the minimum order lies between 13 and 16 at diameter two and between 14 and 16 for robust graphs. The full class at order 13 remains open. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex (orders up to 11) and Anthropic’s Claude, without external peer review.
 
 ## Em português
 
