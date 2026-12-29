@@ -29,7 +29,7 @@ Both searches used the same machine, Python, NumPy and Numba. The result still d
 
 ## Smaller orders and bounds
 
-At orders 6 to 10, the second search found no tie in (K,D₁) between graphs of diameter two. Up to order 5, no two connected graphs with the same order and number of edges even tie in K. With [Henryk Soboń's examples at order 16](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/tree/main/diameter-two), the two minimum orders sought, with and without the robustness requirement, lie between 12 and 16 inclusive. The search does not say whether they coincide.
+At orders 6 to 10, the second search found no tie in (K,D₁) between graphs of diameter two. Up to order 5, no two connected graphs with the same order and number of edges even tie in K. With [Henryk Soboń's examples at order 16](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/tree/main/diameter-two), the two minimum orders sought, with and without the robustness requirement, lie between 12 and 16 inclusive. The search does not say whether they coincide. Later results are in [orders 12 and 13](../orders-12-13/README.md).
 
 ## Diameter three
 

@@ -7,11 +7,12 @@
 | Classe | Grafos distintos | Empates em (m, K, D₁) | Por número de arestas |
 |---|---:|---:|---|
 | Ordem 12, todos os grafos de diâmetro dois, sem K₁₂ | 64.093.257.951 | 0 | [order12.csv](order12.csv) |
+| Ordem 13, todos os grafos de diâmetro dois, sem K₁₃ | 21.139.641.715.226 | 0 | [order13.csv](order13.csv) |
 | Ordem 13, grafos resistentes, com K₁₃ | 133.997.825.501 | 0 | [order13_robust.csv](order13_robust.csv) |
 
 m é o número de arestas e K é a constante de Kemeny. Dᵣ é o multiconjunto de valores após remover r arestas, com as desconexões registradas à parte. Um *par separador* tem K e D₁ iguais e D₂ diferente. Um grafo *resistente* mantém diâmetro no máximo dois após quaisquer duas remoções. Equivale a exigir, para todo par de vértices, que os vizinhos comuns, mais um se o par for adjacente, somem pelo menos três.
 
-Com os [exemplos de Henryk Soboń na ordem 16](../diameter-two/README.md), a menor ordem com par separador está entre **13 e 16** em diâmetro dois e entre **14 e 16** para grafos resistentes. A classe completa de diâmetro dois na ordem 13 continua em aberto.
+[Henryk Soboń encontrou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) um par separador de diâmetro dois na ordem 14 e um resistente na ordem 15. `ordem14/verify_order14.py` reproduz os dois com a rotina exata deste repositório. Junto com as buscas daqui e das [ordens até 11](../order-11/README.pt.md), **a menor ordem com par separador de diâmetro dois é 14**. Para grafos resistentes é 14 ou 15, porque a ordem 14 não foi buscada.
 
 ## Método
 
@@ -36,17 +37,26 @@ A busca principal da ordem 12 usa a CPU e arquivos temporários em disco. A segu
 - Na ordem 12, os programas de CPU e GPU contam os mesmos 405.722.060 grafos resistentes, iguais em cada um dos 47 números de arestas possíveis, de 20 a 66.
 - O programa da GPU também refez a classe resistente da ordem 11 (2.561.499 grafos, iguais em cada número de arestas) e detectou um par de Whitney de ordem 12 colocado de propósito.
 
+**Ordem 13, todos os grafos de diâmetro dois**
+- Foram cobertos os 67 números de arestas possíveis, de 12 a 78. Não conheço total publicado.
+- 55 deles (12 a 35 e 48 a 78) rodaram em duas GPUs, uma RTX PRO 5000 alugada e uma RTX 4070 de notebook, com contagens e somas de verificação idênticas. Os outros 12 (36 a 47) têm cerca de 91% dos grafos e só rodaram por completo na placa alugada.
+- De 67 a 78 arestas, onde todo grafo tem diâmetro no máximo dois, as contagens são iguais às de Burnside.
+- O programa final também refez a ordem 11 (369.315.249 grafos, iguais em cada número de arestas, com as duas regras de escolha) e detectou um par de Whitney de ordem 12 colocado de propósito.
+
 ## Limites
 
-- São buscas por computador, sem revisão por pares, todas feitas em uma máquina. Os programas de CPU e GPU usam o mesmo método de geração, o mesmo primo e a mesma definição de D₁.
-- Na ordem 13, os outros 41 números de arestas dependem só do programa da GPU.
+- São buscas por computador, sem revisão por pares. Todas rodaram em uma máquina, menos a maior parte da busca completa da ordem 13, feita em uma GPU alugada. Os programas de CPU e GPU usam o mesmo método de geração, o mesmo primo e a mesma definição de D₁.
+- Nos resistentes da ordem 13, os outros 41 números de arestas dependem só do programa da GPU para K e D₁. Henryk Soboń [relatou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) contagens em CPU iguais em 48 das 59 linhas, incluindo 30 dessas 41.
+- Na busca completa da ordem 13, as duas placas usaram o mesmo programa e o mesmo catálogo, então a comparação não revelaria um erro de lógica comum.
+- Uma versão inicial desse programa usava uma folga de arredondamento pequena demais nas bordas das fatias de K. As varreduras divergiram em um grafo, e isso parou a busca. A folga foi aumentada, e as 27 fatias já prontas foram recontadas: 26 não mudaram, e a que tinha perdido um grafo foi refeita (`investigacao/`, cujos programas mantêm os caminhos originais e estão incluídos como registro).
+- Depois, uma fatia com 42 arestas falhou uma vez na mesma conferência e passou ao ser repetida. A causa não foi encontrada. A recontagem na outra placa deu o mesmo número e a mesma soma.
 - A busca da ordem 12 em CPU e a da ordem 13 partem do [catálogo de McKay](https://users.cecs.anu.edu.au/~bdm/data/graphs.html), cuja completude na ordem 11 foi [verificada à parte](../order-11/README.pt.md).
 - Durante a ordem 13, o driver da GPU parou uma vez (erro 700 do CUDA, visível no registro), perto do momento em que o notebook saiu do modo de espera. A fatia interrompida foi refeita desde o início.
 - Com Numba 0.66 e llvmlite 0.48, uma etapa de mistura do invariante na CPU é compilada errado e fica mais fraca. Em 3.000 grafos renomeados, ela não dependeu dos rótulos, portanto só muda o número de cópias repetidas. K e D₁ não são afetados. `investiga_mix.py` reproduz o problema. A GPU usa o valor correto.
 
 ## Reprodução
 
-Os programas são os mesmos das execuções, sem alteração, e cada resultado guarda uma assinatura do código que o produziu.
+Os programas de busca são os mesmos das execuções, sem alteração, e cada resultado guarda uma assinatura do código que o produziu. A única exceção é o resultado da nuvem para 33 arestas na ordem 13: aquela versão inicial não foi guardada, e a versão final o repetiu no notebook com a mesma contagem e a mesma soma.
 
 Para conferir os resultados incluídos, sem o catálogo:
 
@@ -61,6 +71,11 @@ Para conferir os resultados incluídos, sem o catálogo:
     python confere.py 12 resultados12
     cd ../diametro2-gpu
     python confere.py 12 resultados12
+    cd ../ordem13-diametro2
+    python confere_busca.py
+    python confere_densas.py
+    cd ../ordem14
+    python verify_order14.py
 
 `confere_busca.py` carrega a biblioteca do driver da NVIDIA. `confere13.py` lista os números de arestas que a CPU não percorreu.
 
@@ -85,6 +100,16 @@ Para repetir as buscas, baixe antes o catálogo de ordem 11 com `order-11/downlo
     python entradas.py 10 ALL10
     python busca_gpu.py 12 ALL10 OUT "range(11,67)"
 
+    # em ordem13-diametro2: ordem 13 completa, 13,7 h em uma RTX PRO 5000 de 48 GB
+    python ../diametro2-gpu/entradas.py 9 ALL9
+    python ../diametro2-gpu/entradas.py 10 ALL10
+    python testa_empate4.py ALL10
+    python testa_divide.py ALL9
+    python motor4.py 11 ALL9 OUT11 "range(10,56)"
+    python confere.py 11 OUT11
+    python motor4.py 13 CAT11 OUT13 "range(12,79)"
+    python confere.py 13 OUT13
+
 `roda13.sh` pula as fatias que já estão em `resultados/`. Para buscar de novo, tire essa pasta do lugar. O programa da GPU precisa de uma placa NVIDIA e da biblioteca NVRTC, que ele encontra em uma instalação do PyTorch ou na variável de ambiente `NVRTC`. Só foi testado no Windows, com PyTorch 2.5.1.
 
 `controle11.txt` é o registro do controle positivo. Repetir `controle11.py` exige também a lista de grupos conhecidos, que não está incluída. Os caminhos locais foram encurtados no registro da GPU.
@@ -95,6 +120,8 @@ Para repetir as buscas, baixe antes o catálogo de ordem 11 com `order-11/downlo
 - `ordem13/`: busca em CPU dos resistentes, contagens de referência e comparação com as classes do Henryk
 - `ordem13-gpu/`: busca em GPU dos resistentes, testes, registro e resultados
 - `diametro2-gpu/`: segunda busca da ordem 12, em GPU, com testes, registro e resultados
+- `ordem13-diametro2/`: busca completa da ordem 13, em GPU, com testes, registro, resultados das duas placas, versões anteriores do programa e a investigação das duas conferências que falharam
+- `ordem14/`: conferência exata dos pares de Henryk Soboń nas ordens 14 e 15
 - `SHA256SUMS.txt`: assinaturas dos arquivos desta pasta
 
 O código, as conferências e os relatórios foram preparados com o Claude, da Anthropic. Não reivindicamos prioridade.

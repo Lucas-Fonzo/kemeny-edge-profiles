@@ -7,11 +7,12 @@
 | Class | Distinct graphs | Ties in (m, K, D₁) | By edge count |
 |---|---:|---:|---|
 | Order 12, all graphs of diameter two except K₁₂ | 64,093,257,951 | 0 | [order12.csv](order12.csv) |
+| Order 13, all graphs of diameter two except K₁₃ | 21,139,641,715,226 | 0 | [order13.csv](order13.csv) |
 | Order 13, robust graphs, including K₁₃ | 133,997,825,501 | 0 | [order13_robust.csv](order13_robust.csv) |
 
 m is the number of edges and K is Kemeny's constant. Dᵣ is the multiset of values after deleting r edges, with disconnections recorded separately. A *separating pair* has equal K and D₁ but different D₂. A *robust* graph keeps diameter at most two after any two edge deletions. Equivalently, for every pair of vertices, the number of common neighbours, plus one if the pair is adjacent, is at least three.
 
-With [Henryk Soboń's examples at order 16](../diameter-two/README.md), the smallest order with a separating pair lies between **13 and 16** at diameter two, and between **14 and 16** for robust graphs. The full diameter-two class at order 13 remains open.
+[Henryk Soboń found](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) a separating pair of diameter two at order 14 and a robust one at order 15. `ordem14/verify_order14.py` reproduces both with this repository's exact routine. Together with the searches here and at [orders up to 11](../order-11/README.md), **the smallest order with a separating pair of diameter two is 14**. For robust graphs it is 14 or 15, because order 14 has not been searched.
 
 ## Method
 
@@ -36,17 +37,26 @@ The main order-12 search uses the CPU and temporary disk files. The second order
 - At order 12, the CPU and GPU programs count the same 405,722,060 robust graphs, equal for each of the 47 possible edge counts, 20–66.
 - The GPU program also regenerated the robust class of order 11 (2,561,499 graphs, equal for every edge count) and detected a planted Whitney pair of order 12.
 
+**Order 13, all graphs of diameter two**
+- All 67 possible edge counts, 12–78, were covered. I know of no published total.
+- 55 of them (12–35 and 48–78) were run on two GPUs, a rented RTX PRO 5000 and an RTX 4070 Laptop, with identical counts and checksums. The other 12 (36–47) hold about 91% of the graphs and ran in full only on the rented card.
+- For 67–78 edges, where every graph has diameter at most two, the counts equal the Burnside counts.
+- The final program also regenerated order 11 (369,315,249 graphs, equal for every edge count, with both selection rules) and detected a planted Whitney pair of order 12.
+
 ## Limits
 
-- These are computer searches without peer review, all run on one machine. The CPU and GPU programs share the same generation method, prime and definition of D₁.
-- At order 13, the other 41 edge counts rest on the GPU program alone.
+- These are computer searches without peer review. All ran on one machine, except most of the full order-13 search, which ran on a rented GPU. The CPU and GPU programs share the same generation method, prime and definition of D₁.
+- For robust graphs at order 13, the other 41 edge counts rest on the GPU program alone for K and D₁. Henryk Soboń [reported](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) CPU counts equal to 48 of the 59 rows, including 30 of those 41.
+- In the full order-13 search, both cards ran the same program from the same catalogue, so the comparison would not reveal a shared logic error.
+- An early version of that program used too small a rounding margin at the ends of the K slices. The sweeps disagreed by one graph, which stopped the run. The margin was enlarged, and the 27 slices already finished were recounted: 26 were unchanged, and the one missing a graph was run again (`investigacao/`, whose scripts keep the original paths and are included as a record).
+- Later, one slice at 42 edges failed the same consistency check once and passed when repeated. The cause was not found. A recount on the other card gave the same number and checksum.
 - The order-12 CPU search and the order-13 search start from [McKay's catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html), whose completeness at order 11 is [checked separately](../order-11/README.md).
 - During the order-13 run, the GPU driver stopped once (CUDA error 700, visible in the log) around the time the laptop left standby. The interrupted slice was restarted from its beginning.
 - With Numba 0.66 and llvmlite 0.48, a mixing step in the CPU invariant compiles incorrectly and becomes weaker. It showed no dependence on vertex labels in 3,000 relabelled graphs, so it affects only the number of repeated copies. K and D₁ are unaffected. `investiga_mix.py` reproduces the problem. The GPU uses the correct value.
 
 ## Reproduction
 
-Folder names, comments and program output are in Portuguese. The programs are unchanged from the runs, and each result file stores a hash of the code that produced it.
+Folder names, comments and program output are in Portuguese. The search programs are unchanged from the runs, and each result file stores a hash of the code that produced it. The one exception is the cloud result for 33 edges at order 13: that early version was not kept, and the final version repeated it on the laptop with the same count and checksum.
 
 To check the included results, without the catalogue:
 
@@ -61,8 +71,13 @@ To check the included results, without the catalogue:
     python confere.py 12 resultados12
     cd ../diametro2-gpu
     python confere.py 12 resultados12
+    cd ../ordem13-diametro2
+    python confere_busca.py
+    python confere_densas.py
+    cd ../ordem14
+    python verify_order14.py
 
-`confere_busca.py` loads the NVIDIA driver library. `confere13.py` lists the edge counts that the CPU did not search.
+In `ordem13-gpu`, `confere_busca.py` loads the NVIDIA driver library. `confere13.py` lists the edge counts that the CPU did not search.
 
 To repeat the searches, first download the order-11 catalogue with `order-11/download.py`. Then place `graph9c.g6` and `graph10c.g6.gz`, from the same source, in `orders-12-13/`. CAT11, A9, A10, ALL10, OUT and TMP are folders outside the repository, given as absolute paths.
 
@@ -85,6 +100,16 @@ To repeat the searches, first download the order-11 catalogue with `order-11/dow
     python entradas.py 10 ALL10
     python busca_gpu.py 12 ALL10 OUT "range(11,67)"
 
+    # in ordem13-diametro2: full order 13, 13.7 h on an RTX PRO 5000 with 48 GB
+    python ../diametro2-gpu/entradas.py 9 ALL9
+    python ../diametro2-gpu/entradas.py 10 ALL10
+    python testa_empate4.py ALL10
+    python testa_divide.py ALL9
+    python motor4.py 11 ALL9 OUT11 "range(10,56)"
+    python confere.py 11 OUT11
+    python motor4.py 13 CAT11 OUT13 "range(12,79)"
+    python confere.py 13 OUT13
+
 `roda13.sh` skips slices already in `resultados/`, so move that folder away to search again. The GPU program needs an NVIDIA card and the NVRTC library, which it takes from a PyTorch installation or from the `NVRTC` environment variable. It was tested only on Windows, with PyTorch 2.5.1.
 
 `controle11.txt` is the log of the positive control. Running `controle11.py` again also needs the list of known groups, which is not included. Local paths were shortened in the GPU log.
@@ -95,6 +120,8 @@ To repeat the searches, first download the order-11 catalogue with `order-11/dow
 - `ordem13/`: CPU search for robust graphs, reference counts and the comparison with Henryk's classes
 - `ordem13-gpu/`: GPU search for robust graphs, tests, log and results
 - `diametro2-gpu/`: second order-12 search, on a GPU, with tests, log and results
+- `ordem13-diametro2/`: full order-13 search, on a GPU, with tests, log, results from both cards, earlier program versions and the investigation of the two failed checks
+- `ordem14/`: exact check of Henryk Soboń's pairs of orders 14 and 15
 - `SHA256SUMS.txt`: hashes of the files in this folder
 
 The code, checks and reports were prepared with Anthropic's Claude. We make no claim of priority.

@@ -29,7 +29,7 @@ As duas buscas usaram a mesma máquina, Python, NumPy e Numba. O resultado conti
 
 ## Ordens menores e limites
 
-Nas ordens 6 a 10, a segunda busca não encontrou empate em (K,D₁) entre grafos de diâmetro dois. Até a ordem 5, nenhum par de grafos conexos de mesma ordem e mesmo número de arestas empata sequer em K. Com os [exemplos de Henryk Soboń na ordem 16](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/tree/main/diameter-two), as duas ordens mínimas procuradas, com e sem a exigência de resistência, estão entre 12 e 16, inclusive. A busca não diz se coincidem.
+Nas ordens 6 a 10, a segunda busca não encontrou empate em (K,D₁) entre grafos de diâmetro dois. Até a ordem 5, nenhum par de grafos conexos de mesma ordem e mesmo número de arestas empata sequer em K. Com os [exemplos de Henryk Soboń na ordem 16](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/tree/main/diameter-two), as duas ordens mínimas procuradas, com e sem a exigência de resistência, estão entre 12 e 16, inclusive. A busca não diz se coincidem. Resultados posteriores estão em [ordens 12 e 13](../orders-12-13/README.pt.md).
 
 ## Diâmetro três
 

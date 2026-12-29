@@ -18,11 +18,11 @@ Match edges by reflecting the right-hand piece at terminals 8 and 9. Each of the
 
 All 7,612 outcomes for the rook and Shrikhande graphs and their complements are available as exact fractions. Both complements keep diameter two under every double deletion. The report includes a common-neighbor test for that stronger condition.
 
-## No separation at diameter two through order 12
+## The smallest order at diameter two is 14
 
 [Orders 12 and 13](orders-12-13/README.md) ([em português](orders-12-13/README.pt.md)) · [Orders up to 11](order-11/README.md) ([em português](order-11/README.pt.md)) · [Method and reproduction up to 11](order-11/REPRODUCTION.md)
 
-For each order n ≤ 12, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The same holds at order 13 for robust graphs, which keep diameter two after any two edge deletions. The searches covered 64,093,257,951 graphs at order 12 and 133,997,825,501 robust graphs at order 13. With Henryk Soboń’s examples, the minimum order lies between 13 and 16 at diameter two and between 14 and 16 for robust graphs. The full class at order 13 remains open. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex (orders up to 11) and Anthropic’s Claude, without external peer review.
+For each order n ≤ 13, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The searches covered 64,093,257,951 graphs at order 12 and 21,139,641,715,226 at order 13. [Henryk Soboń found a separating pair at order 14](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270), so the minimum order at diameter two is 14. For robust graphs, which keep diameter two after any two edge deletions, his pair at order 15 leaves 14 or 15. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex (orders up to 11) and Anthropic’s Claude, without external peer review.
 
 ## Em português
 
