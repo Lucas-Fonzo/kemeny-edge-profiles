@@ -24,6 +24,12 @@ All 7,612 outcomes for the rook and Shrikhande graphs and their complements are 
 
 For each order n ≤ 13, the initial K and the single-deletion multiset distinguish all non-isomorphic simple graphs of diameter two. The searches covered 64,093,257,951 graphs at order 12 and 21,139,641,715,226 at order 13. [Henryk Soboń found a separating pair at order 14](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270), so the minimum order at diameter two is 14. For robust graphs, which keep diameter two after any two edge deletions, his pair at order 15 leaves 14 or 15. At diameter three the minimum order is 11. These are computational results, developed with OpenAI Codex (orders up to 11) and Anthropic’s Claude, without external peer review.
 
+## A movable edge at order 12
+
+[Statement, proof and data](movable-edge/README.md) ([em português](movable-edge/README.pt.md))
+
+Without a diameter restriction, a search over all 164,059,830,476 connected graphs of order 12 found 1,223 separating pairs. All but 13 come from Whitney operations. The other 13 come from a gadget in which one edge can move without changing K.
+
 ## Em português
 
 Os dois grafos começam com a mesma constante de Kemeny. Ao remover uma aresta em cada grafo, seguindo a correspondência da figura, os valores continuam iguais em todos os 14 testes. Quando removemos duas arestas, os resultados se distinguem. A prova vale para uma família infinita. O limite mínimo de dez vértices depende de uma busca computacional nos catálogos de grafos conexos.

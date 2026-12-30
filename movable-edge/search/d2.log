@@ -1,0 +1,23 @@
+m=11: 551 conexos, 90 grupos, 0 separadores
+m=12: 5026 conexos, 1110 grupos, 0 separadores
+m=13: 28908 conexos, 3718 grupos, 43 separadores
+m=14: 130365 conexos, 8621 grupos, 40 separadores
+m=15: 499888 conexos, 15655 grupos, 68 separadores
+m=16: 1694642 conexos, 23477 grupos, 101 separadores
+m=17: 5184582 conexos, 29842 grupos, 120 separadores
+m=18: 14484609 conexos, 32649 grupos, 130 separadores
+m=19: 37234106 conexos, 31041 grupos, 142 separadores
+m=20: 88525650 conexos, 25744 grupos, 128 separadores
+m=21: 195410521 conexos, 18695 grupos, 120 separadores
+m=22: 401665379 conexos, 11909 grupos, 116 separadores
+m=23: 770641945 conexos, 6635 grupos, 77 separadores
+m=24: 1382812173 conexos, 3252 grupos, 53 separadores
+m=25: 2324370686 conexos, 1416 grupos, 40 separadores
+m=26: 3665000607 conexos, 544 grupos, 21 separadores
+m=27: 5427096867 conexos, 186 grupos, 11 separadores
+m=28: 7554423219 conexos, 60 grupos, 7 separadores
+m=29: 9892755100 conexos, 20 grupos, 5 separadores
+m=30: 12195279971 conexos, 5 grupos, 1 separadores
+m=31: 14159301249 conexos, 1 grupos, 0 separadores
+{'conexos': 164059830476, 'empates_K': 1297248270, 'grupos': 214670, 'pares': 223378} separadores 1223 {13: 43, 14: 40, 15: 68, 16: 101, 17: 120, 18: 130, 19: 142, 20: 128, 21: 120, 22: 116, 23: 77, 24: 53, 25: 40, 26: 21, 27: 11, 28: 7, 29: 5, 30: 1}
+PASS total de conexos
