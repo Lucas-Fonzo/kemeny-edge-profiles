@@ -2,7 +2,7 @@
 
 [Em português](README.pt.md) · [Discussion](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1)
 
-Moving one edge inside a small gadget never changes Kemeny's constant of the whole graph. Two such gadgets on the same terminals can also keep the single-deletion multiset D₁ and change the double-deletion multiset D₂. This accounts for the 13 separating pairs of order 12 that do not come from Whitney operations.
+Moving one edge inside a small gadget never changes Kemeny's constant of the whole graph. Two such gadgets on the same terminals can also keep the single-deletion multiset D₁ and change the double-deletion multiset D₂. This gives separating pairs at every order from 12 onward. This accounts for the 13 separating pairs of order 12 that do not come from Whitney operations.
 
 K is Kemeny's constant and Dᵣ is the multiset of its values after r edge deletions, with disconnections recorded separately. A *separating pair* has equal K and D₁ and different D₂. Graphs are simple, connected and unweighted, with no diameter restriction on this page.
 
@@ -36,7 +36,27 @@ This matches the deletions one to one. An intact gadget is connected in both pos
 
 **The condition on σ matters.** If a symmetry only exchanges sides by swapping the two gadgets, D₁ can differ. `KyTXPW?CgJay` and `KyTXPW?CgJax` have K = 92633/7622, and their D₁ differ in 11 of 26 entries.
 
-**D₂ can differ**, because one deletion in each gadget leaves neither intact. I have not proved that it always does. In the 13 pairs below it differs in 121 = 11 × 11 entries, one non-movable edge from each gadget. In larger random examples the count was sometimes 112 or 120.
+**Proposition 3.** Let both gadgets have the same sides {a,b} and {c,d}. Suppose H has an automorphism that exchanges the two sides, and another that exchanges a and b and fixes c and d. Then moving the edge of one gadget changes D₂, so the two graphs form a separating pair.
+
+*Proof.* The conditions of Proposition 2 hold, so K and D₁ agree. Compare G(0,0) with G(0,1).
+
+*Reduction.* Take any double deletion other than one non-movable edge from each gadget. Either a gadget stays intact, or a movable edge is deleted together with an edge of the other gadget. The argument of Proposition 2 matches all these deletions between the two graphs. Only the 121 deletions with one non-movable edge from each gadget remain. Let X and Y be the lists of their K values in G(0,0) and G(0,1). It suffices to show min X < min Y.
+
+*Formula.* Let S₀ + tS₁ + t²S₂ + … be the Schur complement of (1+t)D − A on the terminals, G the pseudo-inverse of S₀, and b = S₁1. With m edges,
+
+    K = const + C + tr(G S₁) + (1ᵀS₂1 − bᵀG b)/2m,
+
+where C is the logarithmic derivative at t = 0 of the interior determinants of the gadgets, and the constant depends only on H.
+
+*The role of H.* By symmetry, H contributes to S₀ the Laplacian with weight p ≥ 0 on ab and cd and weight q ≥ 0 on the other four pairs. Its contribution U to S₁ is positive semidefinite, with U1 a multiple of 1, so it drops out of bᵀG b. Hence H enters the varying part of K only through p, q, two eigenvalues λ₁, λ₂ ≥ 0 of U, and 2m = 44 + 2|E(H)|.
+
+*Inequality.* Let K⋆ be the value in X after deleting py from both gadgets. For each value in Y, 2m(K − K⋆) equals 2m times an expression that is affine in λ₁ and λ₂, plus a term independent of λ₁, λ₂ and m. The two coefficients of λ₁ and λ₂ and the free term of the affine expression are quotients of polynomials in p and q with nonnegative coefficients. So is the total at m = 22 and λ₁ = λ₂ = 0, where the numerator also has a positive constant term. Therefore K > K⋆ for every value in Y, for all p, q, λ₁, λ₂ ≥ 0 and m ≥ 22. ∎
+
+`double_deletions.py` checks the 121 inequalities in exact arithmetic, so this proof is computer-assisted. It also recomputes the whole of D₂ for six choices of H without the formula.
+
+**An infinite family.** Let H be the four terminals plus s new vertices, each joined to all four. This gives a separating pair at every order 12 + s, s ≥ 0.
+
+**Other surroundings.** For H satisfying only Proposition 2, I have not proved that D₂ differs, and the comparison of minima can fail. In the 13 pairs below D₂ differs in 121 = 11 × 11 entries, one non-movable edge from each gadget. In larger random examples the count was sometimes 112 or 120.
 
 ## Order 12
 
@@ -72,9 +92,10 @@ All pairs are in [pairs.csv](pairs.csv), and the counts by number of edges are i
 
     python -m pip install -r ../orders-12-13/requirements.txt
     python gadget.py
+    python double_deletions.py
     python classify.py
 
-`gadget.py` checks the propositions' computations, the 13 pairs and the example above. `classify.py` rechecks K, D₁ and the mechanism of the 1,223 pairs. With `--full` it also recomputes D₂, which takes much longer.
+`gadget.py` checks the computations of Proposition 1, the 13 pairs and the example above. `double_deletions.py` checks those of Proposition 3. `classify.py` rechecks K, D₁ and the mechanism of the 1,223 pairs. With `--full` it also recomputes D₂, which takes much longer.
 
 The search programs are in `search/`, with comments in Portuguese. They need an NVIDIA card and the NVRTC library, as described in [orders 12 and 13](../orders-12-13/README.md#reproduction), and ALL10, the order-10 starting graphs prepared there. The search took 70 minutes on an RTX 4070 Laptop. The raw lists of tied groups (19 MB) are not included.
 
