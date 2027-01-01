@@ -12,7 +12,7 @@
 
 m is the number of edges and K is Kemeny's constant. Dᵣ is the multiset of values after deleting r edges, with disconnections recorded separately. A *separating pair* has equal K and D₁ but different D₂. A *robust* graph keeps diameter at most two after any two edge deletions. Equivalently, for every pair of vertices, the number of common neighbours, plus one if the pair is adjacent, is at least three.
 
-[Henryk Soboń found](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) a separating pair of diameter two at order 14 and a robust one at order 15. `ordem14/verify_order14.py` reproduces both with this repository's exact routine. Together with the searches here and at [orders up to 11](../order-11/README.md), **the smallest order with a separating pair of diameter two is 14**. For robust graphs it is 14 or 15, because order 14 has not been searched.
+[Henryk Soboń found](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) a separating pair of diameter two at order 14, and [later a robust one](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8256393832), also at order 14. `ordem14/verify_order14.py` reproduces both with this repository's exact routine, and his earlier robust pair at order 15. Together with the searches here and at [orders up to 11](../order-11/README.md), **the smallest order with a separating pair of diameter two is 14, and the same holds for robust graphs**. His [note of 1 January 2027](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8268749910) extends the robust pair to every larger order.
 
 ## Method
 
@@ -46,7 +46,7 @@ The main order-12 search uses the CPU and temporary disk files. The second order
 ## Limits
 
 - These are computer searches without peer review. All ran on one machine, except most of the full order-13 search, which ran on a rented GPU. The CPU and GPU programs share the same generation method, prime and definition of D₁.
-- For robust graphs at order 13, the other 41 edge counts rest on the GPU program alone for K and D₁. Henryk Soboń [reported](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) CPU counts equal to 48 of the 59 rows, including 30 of those 41.
+- For robust graphs at order 13, the other 41 edge counts rest on the GPU program alone for K and D₁. Henryk Soboń [reported](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) CPU counts equal to 48 of the 59 rows, including 30 of those 41. He later [reported](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8268749910) the full (K, D₁) comparison, with his own programs and no ties, for every edge count outside 45–57. I compared his counts with this table but did not rerun his searches. For 45–57 edges the comparison rests on the searches here.
 - In the full order-13 search, both cards ran the same program from the same catalogue, so the comparison would not reveal a shared logic error.
 - An early version of that program used too small a rounding margin at the ends of the K slices. The sweeps disagreed by one graph, which stopped the run. The margin was enlarged, and the 27 slices already finished were recounted: 26 were unchanged, and the one missing a graph was run again (`investigacao/`, whose scripts keep the original paths and are included as a record).
 - Later, one slice at 42 edges failed the same consistency check once and passed when repeated. The cause was not found. A recount on the other card gave the same number and checksum.
@@ -121,7 +121,7 @@ To repeat the searches, first download the order-11 catalogue with `order-11/dow
 - `ordem13-gpu/`: GPU search for robust graphs, tests, log and results
 - `diametro2-gpu/`: second order-12 search, on a GPU, with tests, log and results
 - `ordem13-diametro2/`: full order-13 search, on a GPU, with tests, log, results from both cards, earlier program versions and the investigation of the two failed checks
-- `ordem14/`: exact check of Henryk Soboń's pairs of orders 14 and 15
+- `ordem14/`: exact check of Henryk Soboń's three pairs, two of order 14 and one of order 15
 - `SHA256SUMS.txt`: hashes of the files in this folder
 
 The code, checks and reports were prepared with Anthropic's Claude. We make no claim of priority.

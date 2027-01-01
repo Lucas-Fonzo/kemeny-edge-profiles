@@ -12,7 +12,7 @@
 
 m é o número de arestas e K é a constante de Kemeny. Dᵣ é o multiconjunto de valores após remover r arestas, com as desconexões registradas à parte. Um *par separador* tem K e D₁ iguais e D₂ diferente. Um grafo *resistente* mantém diâmetro no máximo dois após quaisquer duas remoções. Equivale a exigir, para todo par de vértices, que os vizinhos comuns, mais um se o par for adjacente, somem pelo menos três.
 
-[Henryk Soboń encontrou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) um par separador de diâmetro dois na ordem 14 e um resistente na ordem 15. `ordem14/verify_order14.py` reproduz os dois com a rotina exata deste repositório. Junto com as buscas daqui e das [ordens até 11](../order-11/README.pt.md), **a menor ordem com par separador de diâmetro dois é 14**. Para grafos resistentes é 14 ou 15, porque a ordem 14 não foi buscada.
+[Henryk Soboń encontrou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) um par separador de diâmetro dois na ordem 14 e, [depois, um resistente](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8256393832), também na ordem 14. `ordem14/verify_order14.py` reproduz os dois com a rotina exata deste repositório, além do par resistente anterior dele, na ordem 15. Junto com as buscas daqui e das [ordens até 11](../order-11/README.pt.md), **a menor ordem com par separador de diâmetro dois é 14, e o mesmo vale para os grafos resistentes**. A [nota dele de 1º de janeiro de 2027](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8268749910) estende o par resistente a todas as ordens maiores.
 
 ## Método
 
@@ -46,7 +46,7 @@ A busca principal da ordem 12 usa a CPU e arquivos temporários em disco. A segu
 ## Limites
 
 - São buscas por computador, sem revisão por pares. Todas rodaram em uma máquina, menos a maior parte da busca completa da ordem 13, feita em uma GPU alugada. Os programas de CPU e GPU usam o mesmo método de geração, o mesmo primo e a mesma definição de D₁.
-- Nos resistentes da ordem 13, os outros 41 números de arestas dependem só do programa da GPU para K e D₁. Henryk Soboń [relatou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) contagens em CPU iguais em 48 das 59 linhas, incluindo 30 dessas 41.
+- Nos resistentes da ordem 13, os outros 41 números de arestas dependem só do programa da GPU para K e D₁. Henryk Soboń [relatou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8187452270) contagens em CPU iguais em 48 das 59 linhas, incluindo 30 dessas 41. Depois ele [relatou](https://github.com/Lucas-Fonzo/kemeny-edge-profiles/issues/1#issuecomment-8268749910) a comparação completa de (K, D₁), com programas próprios e sem empates, em todos os números de arestas fora de 45 a 57. Comparei as contagens dele com esta tabela, mas não refiz as buscas dele. De 45 a 57 arestas, a comparação depende das buscas daqui.
 - Na busca completa da ordem 13, as duas placas usaram o mesmo programa e o mesmo catálogo, então a comparação não revelaria um erro de lógica comum.
 - Uma versão inicial desse programa usava uma folga de arredondamento pequena demais nas bordas das fatias de K. As varreduras divergiram em um grafo, e isso parou a busca. A folga foi aumentada, e as 27 fatias já prontas foram recontadas: 26 não mudaram, e a que tinha perdido um grafo foi refeita (`investigacao/`, cujos programas mantêm os caminhos originais e estão incluídos como registro).
 - Depois, uma fatia com 42 arestas falhou uma vez na mesma conferência e passou ao ser repetida. A causa não foi encontrada. A recontagem na outra placa deu o mesmo número e a mesma soma.
@@ -121,7 +121,7 @@ Para repetir as buscas, baixe antes o catálogo de ordem 11 com `order-11/downlo
 - `ordem13-gpu/`: busca em GPU dos resistentes, testes, registro e resultados
 - `diametro2-gpu/`: segunda busca da ordem 12, em GPU, com testes, registro e resultados
 - `ordem13-diametro2/`: busca completa da ordem 13, em GPU, com testes, registro, resultados das duas placas, versões anteriores do programa e a investigação das duas conferências que falharam
-- `ordem14/`: conferência exata dos pares de Henryk Soboń nas ordens 14 e 15
+- `ordem14/`: conferência exata de três pares de Henryk Soboń, dois de ordem 14 e um de ordem 15
 - `SHA256SUMS.txt`: assinaturas dos arquivos desta pasta
 
 O código, as conferências e os relatórios foram preparados com o Claude, da Anthropic. Não reivindicamos prioridade.
